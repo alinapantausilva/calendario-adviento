@@ -26,3 +26,17 @@ export function unlockedDays(now, year, timeZone = TIME_ZONE) {
   if (y < year || month < 12) return 0;       // aún no es diciembre: nada abierto
   return Math.min(day, TOTAL_DAYS);           // diciembre: hasta hoy, máximo 24
 }
+
+// Instante exacto (en UTC) en que empiezan las 00:00 de ese día en Madrid.
+export function zonedMidnightToUtc(year, month, day, timeZone = TIME_ZONE) {
+  const guess = Date.UTC(year, month - 1, day);
+  const p = zonedParts(new Date(guess), timeZone);
+  const seenAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+  const offset = seenAsUtc - guess;
+  return new Date(guess - offset);
+}
+
+// Cuándo se desbloquea un día concreto de diciembre.
+export function unlockDate(day, year, timeZone = TIME_ZONE) {
+  return zonedMidnightToUtc(year, 12, day, timeZone);
+}

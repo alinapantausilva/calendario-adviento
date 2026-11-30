@@ -1,0 +1,32 @@
+{
+  "title": "Veinticuatro ventanas",
+  "to": "Para ti",
+  "from": "Tu nombre",
+  "year": 2026,
+  "days": [
+    { "day": 1, "title": "Empezamos", "message": "Hoy se ilumina la primera ventana.\nCada día de diciembre habrá una nueva." },
+    { "day": 2, "message": "Mensaje del día 2." },
+    { "day": 3, "title": "Para escuchar", "message": "Esta canción me recuerda a ti.", "link": "https://open.spotify.com/", "linkLabel": "Escuchar la canción" },
+    { "day": 4, "message": "Mensaje del día 4." },
+    { "day": 5, "title": "Una foto", "message": "¿Te acuerdas de este día?", "image": "https://picsum.photos/seed/adviento-5/800/600" },
+    { "day": 6, "message": "Mensaje del día 6." },
+    { "day": 7, "message": "Mensaje del día 7." },
+    { "day": 8, "message": "Mensaje del día 8." },
+    { "day": 9, "message": "Mensaje del día 9." },
+    { "day": 10, "message": "Mensaje del día 10." },
+    { "day": 11, "message": "Mensaje del día 11." },
+    { "day": 12, "message": "Mensaje del día 12." },
+    { "day": 13, "message": "Mensaje del día 13." },
+    { "day": 14, "message": "Mensaje del día 14." },
+    { "day": 15, "message": "Mensaje del día 15." },
+    { "day": 16, "message": "Mensaje del día 16." },
+    { "day": 17, "message": "Mensaje del día 17." },
+    { "day": 18, "message": "Mensaje del día 18." },
+    { "day": 19, "message": "Mensaje del día 19." },
+    { "day": 20, "message": "Mensaje del día 20." },
+    { "day": 21, "message": "Mensaje del día 21." },
+    { "day": 22, "message": "Mensaje del día 22." },
+    { "day": 23, "message": "Mensaje del día 23." },
+    { "day": 24, "title": "Nochebuena", "message": "La última ventana. Gracias por este año juntos." }
+  ]
+}
