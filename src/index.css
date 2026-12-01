@@ -1,111 +1,443 @@
+/*
+  Concepto: un edificio de noche. Cada día se enciende la luz de una
+  ventana; al abrirla, las contraventanas se separan y aparece la carta.
+*/
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --sky: #1a2238;
+  --sky-deep: #121931;
+  --facade: #5b3a4e;
+  --facade-shade: #4a2e40;
+  --roof: #3a2233;
+  --frame: #efe6d8;
+  --glass: #10162a;
+  --lamp: #ffc46b;
+  --lamp-soft: #ffe3b0;
+  --shutter: #2f5d50;
+  --shutter-dark: #22443b;
+  --ink: #f4ede2;
+  --ink-muted: #b9b4c6;
+  --paper: #fbf6ec;
+  --paper-ink: #2a2233;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --font-display: "Bricolage Grotesque Variable", "Trebuchet MS", system-ui, sans-serif;
+  --font-letter: "Literata", Georgia, serif;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+  font-family: var(--font-display);
+  color: var(--ink);
+  background: var(--sky);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, var(--sky-deep), var(--sky) 45%);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 3px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Página ---------- */
+
+.page {
+  max-width: 64rem;
   margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem) 3rem;
+}
+
+.page__message {
+  max-width: 36rem;
+  margin: 20vh auto 0;
   text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  font-size: 1.125rem;
+  color: var(--ink-muted);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.page__detail {
+  font-size: 0.95rem;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* ---------- Cabecera ---------- */
+
+.intro {
+  max-width: 40rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+
+.intro__to {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-letter);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--lamp-soft);
 }
-p {
+
+.intro__title {
   margin: 0;
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  font-weight: 750;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
+.intro__status {
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* ---------- Edificio ---------- */
+
+.building {
+  --gap: clamp(0.6rem, 2vw, 1.4rem);
+  position: relative;
+}
+
+.building__roof {
+  height: clamp(3rem, 9vw, 6rem);
+  margin: 0 -0.75rem;
+  background: var(--roof);
+  clip-path: polygon(0 100%, 12% 0, 88% 0, 100% 100%);
+}
+
+.building__facade {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--gap);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  background:
+    linear-gradient(to right, var(--facade-shade) 0 0.5rem, transparent 0.5rem calc(100% - 0.5rem), var(--facade-shade) 0),
+    var(--facade);
+}
+
+.building__ground {
+  height: 0.75rem;
+  margin: 0 -1.5rem;
+  background: var(--roof);
+  border-radius: 2px;
+}
+
+/* ---------- Ventana ---------- */
+
+.window {
+  --radius: 50% 50% 6px 6px / 32% 32% 6px 6px;
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  padding: 0;
+  border: clamp(4px, 0.8vw, 7px) solid var(--frame);
+  border-radius: var(--radius);
+  background: var(--glass);
+  color: var(--ink);
+  overflow: hidden;
+  cursor: pointer;
+  perspective: 600px;
+}
+
+.window--locked {
+  cursor: default;
+  border-color: #cbc1b2;
+}
+
+/* La habitación de detrás de las contraventanas */
+.window__room {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--glass);
+}
+
+.window--ready .window__room,
+.window--opened .window__room {
+  background: radial-gradient(circle at 50% 70%, var(--lamp-soft), var(--lamp) 70%);
+}
+
+.window__room-number {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #6b3f1d;
+  opacity: 0;
+}
+
+.window--opened .window__room-number {
+  opacity: 1;
+}
+
+/* Contraventanas */
+.window__shutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 9px, rgb(0 0 0 / 0.18) 9px 11px),
+    var(--shutter);
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.window__shutter--left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.window__shutter--right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.window--locked .window__shutter {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 9px, rgb(0 0 0 / 0.22) 9px 11px),
+    var(--shutter-dark);
+}
+
+/* Lista para abrir: una rendija de luz entre las dos hojas */
+.window--ready .window__shutter--left {
+  transform: translateX(-2px);
+}
+
+.window--ready .window__shutter--right {
+  transform: translateX(2px);
+}
+
+.window--opening .window__shutter--left,
+.window--opened .window__shutter--left {
+  transform: rotateY(-100deg);
+}
+
+.window--opening .window__shutter--right,
+.window--opened .window__shutter--right {
+  transform: rotateY(100deg);
+}
+
+.window__number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.4rem, 3.6vw, 2.25rem);
+  font-weight: 700;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+  transition: opacity 0.3s;
+}
+
+.window--locked .window__number {
+  color: #8f9a96;
+}
+
+.window--opening .window__number,
+.window--opened .window__number {
+  opacity: 0;
+}
+
+.window--ready:hover .window__shutter--left {
+  transform: translateX(-2px) rotateY(-14deg);
+}
+
+.window--ready:hover .window__shutter--right {
+  transform: translateX(2px) rotateY(14deg);
+}
+
+/* La ventana de hoy es lo único que se mueve solo: un resplandor lento. */
+.window--today.window--ready {
+  animation: glow 2.8s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 196 107 / 0);
+  }
+  50% {
+    box-shadow: 0 0 1.75rem 0.25rem rgb(255 196 107 / 0.55);
+  }
+}
+
+.window--opened {
+  box-shadow: 0 0 1.25rem rgb(255 196 107 / 0.25);
+}
+
+.window--shake {
+  animation: shake 0.45s ease-in-out;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-3px);
+  }
+  40%,
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.hint {
+  min-height: 1.5em;
+  margin: 1.25rem 0 0;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.signature {
+  margin: 2.5rem 0 0;
+  text-align: right;
+  font-family: var(--font-letter);
+  font-style: italic;
+  font-size: 1.375rem;
+  color: var(--lamp-soft);
+}
+
+/* ---------- Carta (diálogo) ---------- */
+
+.letter {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
   border-radius: 4px;
-  color: var(--text-h);
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.letter::backdrop {
+  background: rgb(10 14 30 / 0.72);
+}
+
+.letter[open] {
+  animation: letter-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.98);
+  }
+}
+
+.letter__card {
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.letter__header {
+  margin-bottom: 1.25rem;
+}
+
+.letter__day {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.letter__day-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--lamp);
+  color: #4d2c12;
+  font-size: 1.125rem;
+  vertical-align: 0.1em;
+}
+
+.letter__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.25rem;
+  border-radius: 2px;
+}
+
+.letter__message {
+  margin: 0;
+  font-family: var(--font-letter);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.letter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Botones ---------- */
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--shutter);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--shutter-dark);
+}
+
+.button--light {
+  background: transparent;
+  color: var(--shutter);
+  box-shadow: inset 0 0 0 2px var(--shutter);
+}
+
+.button--light:hover {
+  background: rgb(47 93 80 / 0.08);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .building__facade {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 340px) {
+  .building__facade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
